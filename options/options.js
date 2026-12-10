@@ -36,7 +36,9 @@ function updateVisibility() {
 }
 
 function populateVoices() {
-  const voices = speechSynthesis.getVoices().sort((a, b) => a.lang.localeCompare(b.lang) || a.name.localeCompare(b.name));
+  const voices = speechSynthesis
+    .getVoices()
+    .sort((a, b) => a.lang.localeCompare(b.lang) || a.name.localeCompare(b.name));
   voiceSelect.replaceChildren(voiceSelect.options[0]);
   for (const voice of voices) {
     voiceSelect.append(new Option(`${voice.name} (${voice.lang})`, voice.voiceURI));
@@ -72,7 +74,9 @@ form.addEventListener("submit", (event) => {
       await saveSettings(values);
       current = { ...current, ...values };
       savedLabel.hidden = false;
-      savedLabel.textContent = granted ? "Saved ✓" : "Saved, but Parrot wasn't allowed to reach the provider. Save again to retry.";
+      savedLabel.textContent = granted
+        ? "Saved ✓"
+        : "Saved, but Parrot wasn't allowed to reach the provider. Save again to retry.";
     });
 });
 

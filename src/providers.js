@@ -203,7 +203,13 @@ function streamSummary(settings, prompt, signal, onUsage) {
       return streamAnthropic(settings, prompt, signal, onUsage);
     case "openai":
       return streamOpenAICompatible(
-        { baseUrl: OPENAI_URL, key: settings.openaiKey, model: settings.openaiModel.trim(), label: "OpenAI", provider: "openai" },
+        {
+          baseUrl: OPENAI_URL,
+          key: settings.openaiKey,
+          model: settings.openaiModel.trim(),
+          label: "OpenAI",
+          provider: "openai",
+        },
         prompt,
         signal,
         onUsage,
@@ -230,7 +236,13 @@ function streamSummary(settings, prompt, signal, onUsage) {
 // (src/background.js): Firefox does not give storage.session to the panel, which is framed in the page.
 
 async function summaryCacheKey(settings, prompt) {
-  const source = JSON.stringify([settings.summaryProvider, settings.customBaseUrl, summaryModel(settings), prompt.system, prompt.user]);
+  const source = JSON.stringify([
+    settings.summaryProvider,
+    settings.customBaseUrl,
+    summaryModel(settings),
+    prompt.system,
+    prompt.user,
+  ]);
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(source));
   return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
 }

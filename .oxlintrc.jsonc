@@ -1,0 +1,49 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  // These globals are used by other classic scripts loaded through the manifest or extension HTML.
+  "overrides": [
+    {
+      "files": ["src/launch.js"],
+      "rules": {
+        "no-unused-vars": ["warn", { "varsIgnorePattern": "^launchParrot$" }],
+      },
+    },
+    {
+      "files": ["src/providers.js"],
+      "rules": {
+        "no-unused-vars": [
+          "warn",
+          {
+            "varsIgnorePattern": "^(summaryPrompt|streamSummary|summaryCacheKey|getCachedSummary|putCachedSummary|openaiSpeech)$",
+          },
+        ],
+      },
+    },
+    {
+      "files": ["src/settings.js"],
+      "rules": {
+        "no-unused-vars": [
+          "warn",
+          {
+            "varsIgnorePattern": "^(loadSettings|saveSettings|requiredOrigins|summaryProviderReady|ttsProviderReady|summaryModelLabel)$",
+          },
+        ],
+      },
+    },
+    {
+      "files": ["src/speech.js"],
+      "rules": {
+        "no-unused-vars": ["warn", { "varsIgnorePattern": "^(chunkText|Speaker)$" }],
+      },
+    },
+    {
+      "files": ["src/usage.js"],
+      "rules": {
+        "no-unused-vars": [
+          "warn",
+          { "varsIgnorePattern": "^(costOf|formatCost|formatCount|recordUsage|resetUsageTotals)$" },
+        ],
+      },
+    },
+  ],
+}

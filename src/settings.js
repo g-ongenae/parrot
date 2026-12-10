@@ -85,7 +85,9 @@ function ttsProviderReady(s) {
 }
 
 function summaryModel(settings) {
-  return { anthropic: settings.anthropicModel, openai: settings.openaiModel, custom: settings.customModel }[settings.summaryProvider].trim();
+  return { anthropic: settings.anthropicModel, openai: settings.openaiModel, custom: settings.customModel }[
+    settings.summaryProvider
+  ].trim();
 }
 
 function summaryModelLabel(settings) {
