@@ -20,6 +20,8 @@ A temporary add-on stays until Firefox restarts. To keep it for good, run `npm r
 
 Requires Firefox 140+.
 
+Run `npm run lint` to check JavaScript and validate the extension. Use `npm run format` to format files and `npm run format:check` to check formatting.
+
 ## Setup
 
 Open the settings (popup → **Settings**) and choose:

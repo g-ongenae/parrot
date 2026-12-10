@@ -7,25 +7,80 @@
   const PANEL_ORIGIN = new URL(browser.runtime.getURL("/")).origin;
   const PANEL_HEIGHT = "min(680px, calc(100vh - 32px))";
 
-  const BLOCK_TAGS = new Set(["H1", "H2", "H3", "H4", "H5", "H6", "P", "LI", "BLOCKQUOTE", "PRE", "DT", "DD", "FIGCAPTION"]);
+  const BLOCK_TAGS = new Set([
+    "H1",
+    "H2",
+    "H3",
+    "H4",
+    "H5",
+    "H6",
+    "P",
+    "LI",
+    "BLOCKQUOTE",
+    "PRE",
+    "DT",
+    "DD",
+    "FIGCAPTION",
+  ]);
   const SKIP_SELECTOR = [
-    "script", "style", "noscript", "template", "svg", "canvas", "iframe", "video", "audio",
-    "nav", "aside", "footer", "form", "button", "select", "textarea", "input", "dialog",
-    "[hidden]", "[aria-hidden='true']", "[role='navigation']", "[role='banner']", "[role='contentinfo']",
-    "[role='complementary']", ".sr-only", ".visually-hidden",
-    "#comments", ".comments", ".share", ".social", ".related", ".newsletter", ".advert", ".ads", ".ad",
-    "time", "[rel='author']", ".byline", ".author", ".dateline", ".timestamp",
+    "script",
+    "style",
+    "noscript",
+    "template",
+    "svg",
+    "canvas",
+    "iframe",
+    "video",
+    "audio",
+    "nav",
+    "aside",
+    "footer",
+    "form",
+    "button",
+    "select",
+    "textarea",
+    "input",
+    "dialog",
+    "[hidden]",
+    "[aria-hidden='true']",
+    "[role='navigation']",
+    "[role='banner']",
+    "[role='contentinfo']",
+    "[role='complementary']",
+    ".sr-only",
+    ".visually-hidden",
+    "#comments",
+    ".comments",
+    ".share",
+    ".social",
+    ".related",
+    ".newsletter",
+    ".advert",
+    ".ads",
+    ".ad",
+    "time",
+    "[rel='author']",
+    ".byline",
+    ".author",
+    ".dateline",
+    ".timestamp",
   ].join(",");
   // Substring class matches: noisy but broad, so they never apply to a container holding most of the article.
   const NOISE_SELECTOR = [
-    "[class*='cookie']", "[id*='cookie']", "[class*='consent']", "[class*='promo']", "[class*='paywall']",
-    "[class*='subscribe']", "[class*='newsletter']",
+    "[class*='cookie']",
+    "[id*='cookie']",
+    "[class*='consent']",
+    "[class*='promo']",
+    "[class*='paywall']",
+    "[class*='subscribe']",
+    "[class*='newsletter']",
   ].join(",");
   // Read aloud and shown in the Original view, but left out of the summary prompt.
   const NO_SUMMARY_TAGS = new Set(["FIGCAPTION", "PRE"]);
   const MIN_LI_LENGTH = 25;
   const MAX_LIST_LINK_RATIO = 0.8;
-  const ROOT_CANDIDATES = "article, main, [role='main'], [itemprop='articleBody'], .entry-content, .post-content, .article-body, #content";
+  const ROOT_CANDIDATES =
+    "article, main, [role='main'], [itemprop='articleBody'], .entry-content, .post-content, .article-body, #content";
 
   const clean = (text) => text.replace(/\s+/g, " ").trim();
 
@@ -149,11 +204,22 @@
     frame.title = "Parrot";
     frame.allow = "autoplay";
     frame.style.cssText = [
-      "position:fixed", "top:16px", "right:16px", "width:420px", "max-width:calc(100vw - 32px)",
-      `height:${PANEL_HEIGHT}`, "border:0", "border-radius:16px", "z-index:2147483647",
-      "box-shadow:0 12px 40px rgba(0,0,0,.28)", "background:transparent", "color-scheme:normal",
+      "position:fixed",
+      "top:16px",
+      "right:16px",
+      "width:420px",
+      "max-width:calc(100vw - 32px)",
+      `height:${PANEL_HEIGHT}`,
+      "border:0",
+      "border-radius:16px",
+      "z-index:2147483647",
+      "box-shadow:0 12px 40px rgba(0,0,0,.28)",
+      "background:transparent",
+      "color-scheme:normal",
       "transition:height .2s ease",
-    ].map((rule) => rule + " !important").join(";");
+    ]
+      .map((rule) => rule + " !important")
+      .join(";");
 
     onMessage = (event) => {
       if (event.origin !== PANEL_ORIGIN || typeof event.data !== "string") return;

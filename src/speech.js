@@ -7,7 +7,9 @@ const CHUNK_SIZE = { browser: 280, openai: 1200 };
 function splitSentences(text, lang) {
   if (typeof Intl.Segmenter === "function") {
     try {
-      return [...new Intl.Segmenter(lang || undefined, { granularity: "sentence" }).segment(text)].map((s) => s.segment);
+      return [...new Intl.Segmenter(lang || undefined, { granularity: "sentence" }).segment(text)].map(
+        (s) => s.segment,
+      );
     } catch {
       // unsupported locale tag: fall through to the regex
     }
@@ -40,7 +42,10 @@ function chunkText(text, max, lang) {
 
 // What is shown on screen may contain light markdown; what is spoken should not.
 function speakable(text) {
-  return text.replace(/[*_`#>]+/g, "").replace(/\s+/g, " ").trim();
+  return text
+    .replace(/[*_`#>]+/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
 class Speaker extends EventTarget {
@@ -110,7 +115,9 @@ class Speaker extends EventTarget {
     const base = (this.lang || "").toLowerCase().split("-")[0];
     if (!base) return null;
     const matching = voices.filter((v) => v.lang.toLowerCase().startsWith(base));
-    return matching.find((v) => v.localService && v.default) ?? matching.find((v) => v.localService) ?? matching[0] ?? null;
+    return (
+      matching.find((v) => v.localService && v.default) ?? matching.find((v) => v.localService) ?? matching[0] ?? null
+    );
   }
 
   playBrowser(index, next, fail) {
@@ -137,7 +144,11 @@ class Speaker extends EventTarget {
     if (!this.audioCache.has(index)) {
       const text = speakable(this.chunks[index]);
       const request = openaiSpeech(this.settings, text, this.abort.signal).then((blob) => {
-        this.emit("usage", { provider: "openai-tts", model: this.settings.openaiTtsModel.trim(), characters: text.length });
+        this.emit("usage", {
+          provider: "openai-tts",
+          model: this.settings.openaiTtsModel.trim(),
+          characters: text.length,
+        });
         return URL.createObjectURL(blob);
       });
       request.catch(() => {}); // surfaced when this chunk is actually played
@@ -176,7 +187,10 @@ class Speaker extends EventTarget {
   resume() {
     if (this.state !== "paused") return;
     if (this.engine === "openai") {
-      this.audio?.play().then(() => this.setState("playing"), (err) => this.emit("error", err));
+      this.audio?.play().then(
+        () => this.setState("playing"),
+        (err) => this.emit("error", err),
+      );
     } else {
       speechSynthesis.resume();
       this.setState("playing");

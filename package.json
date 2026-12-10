@@ -2,14 +2,18 @@
   "name": "parrot",
   "version": "1.0.0",
   "private": true,
-  "license": "MIT",
   "description": "TL;DL — Too Long, Do Listen. Summarize or read web pages out loud.",
+  "license": "MIT",
   "scripts": {
-    "start": "web-ext run --source-dir . --ignore-files package.json README.md",
-    "lint": "web-ext lint --source-dir . --ignore-files package.json README.md",
-    "build": "web-ext build --source-dir . --overwrite-dest --ignore-files package.json README.md"
+    "start": "web-ext run --source-dir . --ignore-files package.json package-lock.json README.md",
+    "lint": "oxlint --deny-warnings && web-ext lint --source-dir . --ignore-files package.json package-lock.json README.md",
+    "format": "oxfmt --write",
+    "format:check": "oxfmt --check",
+    "build": "web-ext build --source-dir . --overwrite-dest --ignore-files package.json package-lock.json README.md"
   },
   "devDependencies": {
+    "oxfmt": "0.79.0",
+    "oxlint": "1.94.0",
     "web-ext": "^8.0.0"
   }
 }

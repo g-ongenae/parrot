@@ -61,9 +61,7 @@ function parseSummary(markdown) {
 }
 
 function blocksToText(blocks) {
-  return blocks
-    .map((b) => (b.type === "h" ? `## ${b.text}` : b.type === "li" ? `- ${b.text}` : b.text))
-    .join("\n\n");
+  return blocks.map((b) => (b.type === "h" ? `## ${b.text}` : b.type === "li" ? `- ${b.text}` : b.text)).join("\n\n");
 }
 
 function blocksFor(which) {
@@ -105,7 +103,12 @@ function render() {
   if (!blocks.length) {
     const empty = document.createElement("p");
     empty.className = "empty";
-    empty.textContent = view === "summary" && summaryState !== "running" ? "No summary yet." : view === "summary" ? "" : "No readable text found on this page.";
+    empty.textContent =
+      view === "summary" && summaryState !== "running"
+        ? "No summary yet."
+        : view === "summary"
+          ? ""
+          : "No readable text found on this page.";
     fragment.append(empty);
   }
 
@@ -197,7 +200,9 @@ function updateUsage() {
   if (summaryUsage) {
     const summaryCost = costOf(summaryUsage);
     const tokens = `${formatCount(summaryUsage.input + summaryUsage.cacheRead + summaryUsage.cacheWrite)} in · ${formatCount(summaryUsage.output)} out`;
-    details.push(`Summary (${summaryUsage.model}): ${tokens} tokens${summaryCost == null ? ", price unknown" : ` = ${formatCost(summaryCost)}`}`);
+    details.push(
+      `Summary (${summaryUsage.model}): ${tokens} tokens${summaryCost == null ? ", price unknown" : ` = ${formatCost(summaryCost)}`}`,
+    );
     if (summaryCost == null) {
       priced = false;
       parts.push(`${tokens} tokens`);
@@ -281,7 +286,8 @@ function showCoverage(coverage) {
   const badge = $("coverage-badge");
   badge.hidden = coverage >= 1;
   badge.textContent = `First ${Math.round(coverage * 100)}% summarized`;
-  badge.title = "The page is too long to send whole: the summary covers its beginning. Select a passage to summarize another part.";
+  badge.title =
+    "The page is too long to send whole: the summary covers its beginning. Select a passage to summarize another part.";
 }
 
 function listen(which) {
