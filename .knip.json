@@ -1,0 +1,9 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    "src/{launch,background,content,providers,settings,speech,usage}.js",
+    "options/options.js",
+    "panel/panel.js",
+    "popup/popup.js"
+  ]
+}
